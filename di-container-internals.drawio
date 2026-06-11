@@ -1,0 +1,167 @@
+<mxfile host="65bd71144e">
+    <diagram name="DI Container: Внутренний механизм" id="di-internals">
+        <mxGraphModel dx="1672" dy="1340" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="t" value="&lt;b style=&quot;font-size:20px&quot;&gt;NEST.JS -&amp;gt; DI Container: порядок работы «под капотом»&lt;/b&gt;" style="text;html=1;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="10" width="600" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="phase1_title" value="&lt;b style=&#39;font-size:16px;color:#b85450&#39;&gt;ФАЗА 1: Регистрация (container.register)&lt;/b&gt;" style="text;html=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="60" width="500" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="reg1" value="&lt;b&gt;AppModule&lt;/b&gt;&lt;br&gt;@Module({ providers, controllers })" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="100" width="260" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="reg2" value="&lt;b&gt;Application.create()&lt;/b&gt;&lt;br&gt;Читает metadata из @Module" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="100" width="280" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_reg12" style="endArrow=blockThin;endFill=1;html=1;strokeWidth=2;" parent="1" source="reg1" target="reg2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pt1" value="&lt;b&gt;ClassProvider&lt;/b&gt;&lt;br&gt;{ provide: UserService,&lt;br&gt;  useClass: UserService }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="220" width="220" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="pt2" value="&lt;b&gt;ValueProvider&lt;/b&gt;&lt;br&gt;{ provide: &#39;IUserRepository&#39;,&lt;br&gt;  useValue: mockRepo }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="220" width="220" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="pt3" value="&lt;b&gt;FactoryProvider&lt;/b&gt;&lt;br&gt;{ provide: &#39;Config&#39;,&lt;br&gt;  useFactory: fn, inject: [...] }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="510" y="220" width="230" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_r1t" value="создаёт" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=2;" parent="1" source="reg2" target="pt1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_r2t" value="создаёт" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=2;" parent="1" source="reg2" target="pt2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_r3t" value="создаёт" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=2;" parent="1" source="reg2" target="pt3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="reg_map" value="&lt;b&gt;providers: Map&amp;lt;Token, Provider&amp;gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;&#39;IUserRepository&#39; → { useValue: mockRepo }&lt;br&gt;UserService       → { useClass: UserService }&lt;br&gt;NotificationSvc   → { useClass: NotificationSvc }&lt;br&gt;EmailStrategy     → { useClass: EmailStrategy }&lt;br&gt;..." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="340" width="370" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_pt1_map" value="сохраняется" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;dashed=1;" edge="1" parent="1" source="pt1" target="reg_map">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_pt2_map" value="сохраняется" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;dashed=1;" edge="1" parent="1" source="pt2" target="reg_map">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_pt3_map" value="сохраняется" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;dashed=1;" edge="1" parent="1" source="pt3" target="reg_map">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="phase2_title" value="&lt;b style=&#39;font-size:16px;color:#6c8ebf&#39;&gt;ФАЗА 2: Разрешение (container.resolve)&lt;/b&gt;" style="text;html=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="60" width="500" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_entry" value="&lt;b&gt;container.resolve(UserService)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="100" width="300" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_cache" value="&lt;b&gt;Шаг 1: Проверка кэша&lt;/b&gt;&lt;br&gt;&lt;br&gt;instances.has(UserService)?&lt;br&gt;&lt;br&gt;&lt;b style=&#39;color:#82b366&#39;&gt;ДА → return из кэша ✅&lt;/b&gt;&lt;br&gt;&lt;b style=&#39;color:#b85450&#39;&gt;НЕТ → идём дальше ↓&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="190" width="300" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_re_ch" value="" style="endArrow=blockThin;endFill=1;html=1;strokeWidth=2;" parent="1" source="res_entry" target="res_cache" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_lookup" value="&lt;b&gt;Шаг 2: Найти Provider&lt;/b&gt;&lt;br&gt;&lt;br&gt;providers.get(UserService)&lt;br&gt;→ { useClass: UserService }&lt;br&gt;→ Это ClassProvider!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="340" width="300" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_ch_lu" value="НЕТ" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=2;" parent="1" source="res_cache" target="res_lookup" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_map_lookup" value="читает из&lt;br&gt;реестра" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="reg_map" target="res_lookup">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_meta" value="&lt;b&gt;Шаг 3: Читаем reflect-metadata&lt;/b&gt;&lt;br&gt;&lt;br&gt;Reflect.getMetadata(&lt;br&gt;  &#39;design:paramtypes&#39;, UserService&lt;br&gt;)&lt;br&gt;→ [IUserRepository, NotificationService]&lt;br&gt;&lt;br&gt;Reflect.getMetadata(&lt;br&gt;  &#39;di:inject&#39;, UserService&lt;br&gt;)&lt;br&gt;→ { 0: &#39;IUserRepository&#39; }  // @Inject()&lt;br&gt;&lt;br&gt;Reflect.getMetadata(&lt;br&gt;  &#39;di:optional&#39;, UserService&lt;br&gt;)&lt;br&gt;→ {}  // нет @Optional()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="470" width="340" height="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_lu_me" value="" style="endArrow=blockThin;endFill=1;html=1;strokeWidth=2;" parent="1" source="res_lookup" target="res_meta" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_recurse" value="&lt;b&gt;Шаг 4: Рекурсивный resolve()&lt;/b&gt;&lt;br&gt;&lt;br&gt;Параметр 0: @Inject(&#39;IUserRepository&#39;)&lt;br&gt;  → resolve(&#39;IUserRepository&#39;)&lt;br&gt;  → InMemoryUserRepository ✅&lt;br&gt;&lt;br&gt;Параметр 1: NotificationService (из paramtypes)&lt;br&gt;  → resolve(NotificationService)&lt;br&gt;  → NotificationService ✅" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1230" y="470" width="330" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_me_rec" value="" style="endArrow=blockThin;endFill=1;html=1;strokeWidth=2;" parent="1" source="res_meta" target="res_recurse" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_circ" value="&lt;b&gt;Защита от циклов&lt;/b&gt;&lt;br&gt;&lt;br&gt;resolutionStack = Set()&lt;br&gt;&lt;br&gt;resolve(A) → stack = {A}&lt;br&gt;  resolve(B) → stack = {A,B}&lt;br&gt;    resolve(A) → A уже в стеке!&lt;br&gt;    &lt;b style=&quot;color: rgb(184, 84, 80);&quot;&gt;→ THROW: circular dependency&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1230" y="680" width="330" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_rec_circ" value="проверяет&lt;br&gt;каждый шаг" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=2;dashed=1;" parent="1" source="res_recurse" target="res_circ" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="res_inst" value="&lt;b&gt;Шаг 5: Создание экземпляра&lt;/b&gt;&lt;br&gt;&lt;br&gt;deps = [InMemoryUserRepository, NotificationService]&lt;br&gt;&lt;br&gt;instance = new UserService(...deps)&lt;br&gt;&lt;br&gt;&lt;b style=&#39;color:#82b366&#39;&gt;instances.set(UserService, instance) // кэшируем!&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1230" y="200" width="380" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_rec_inst" value="все deps resolved ✅" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeWidth=2;strokeColor=#82b366;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1560" y="550" as="sourcePoint"/>
+                        <mxPoint x="1420" y="350" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="1700" y="550"/>
+                            <mxPoint x="1700" y="275"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="done_box" value="&lt;b&gt;Готово!&lt;/b&gt;&lt;br&gt;UserService&lt;br&gt;с внедрёнными&lt;br&gt;зависимостями" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1650" y="230" width="120" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_inst_done" value="✅ return instance" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeWidth=2;strokeColor=#82b366;" parent="1" edge="1" target="done_box" source="res_inst">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tree_title" value="&lt;b style=&#39;font-size:14px&#39;&gt;Дерево resolve() для UserService:&lt;/b&gt;" style="text;html=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="530" width="400" height="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="tree_root" value="&lt;b&gt;UserService&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="570" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="tree_dep1" value="&lt;b&gt;IUserRepository&lt;/b&gt;&lt;br&gt;(@Inject token)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="660" width="170" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tree_dep2" value="&lt;b&gt;NotificationService&lt;/b&gt;&lt;br&gt;(из paramtypes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="660" width="190" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tree_impl" value="InMemoryUserRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="760" width="170" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="tree_ns_dep" value="&lt;b&gt;strategies Map&lt;/b&gt;&lt;br&gt;(пустой при создании)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="760" width="190" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="at_r1" value="resolve" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;" parent="1" source="tree_root" target="tree_dep1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="at_r2" value="resolve" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;" parent="1" source="tree_root" target="tree_dep2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="at_d1i" value="token → impl" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;dashed=1;" parent="1" source="tree_dep1" target="tree_impl" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="at_d2s" value="нет депов" style="endArrow=blockThin;endFill=1;html=1;fontSize=9;strokeWidth=2;dashed=1;" parent="1" source="tree_dep2" target="tree_ns_dep" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp_title" value="&lt;b style=&#39;font-size:16px;color:#9673a6&#39;&gt;С декораторами vs Без декораторов&lt;/b&gt;" style="text;html=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="870" width="500" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="with_dec" value="&lt;b style=&#39;color:#82b366&#39;&gt;✅ С декораторами (наш проект)&lt;/b&gt;&lt;br&gt;&lt;br&gt;@Injectable()&lt;br&gt;class UserService {&lt;br&gt;  constructor(&lt;br&gt;    @Inject(&#39;IUserRepository&#39;)&lt;br&gt;    private repo: IUserRepository,&lt;br&gt;    private notif: NotificationService&lt;br&gt;  ) {}&lt;br&gt;}&lt;br&gt;&lt;br&gt;container.register({&lt;br&gt;  provide: &#39;IUserRepository&#39;,&lt;br&gt;  useClass: InMemoryUserRepository&lt;br&gt;});&lt;br&gt;&lt;br&gt;// Container САМ узнаёт типы&lt;br&gt;// через reflect-metadata" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;verticalAlign=top;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="910" width="320" height="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="without_dec" value="&lt;b style=&#39;color:#b85450&#39;&gt;🔲 Без декораторов — ручная регистрация&lt;/b&gt;&lt;br&gt;&lt;br&gt;class UserService {&lt;br&gt;  constructor(&lt;br&gt;    private repo: IUserRepository,&lt;br&gt;    private notif: NotificationService&lt;br&gt;  ) {}&lt;br&gt;}&lt;br&gt;&lt;br&gt;container.register({&lt;br&gt;  provide: UserService,&lt;br&gt;  useClass: UserService,&lt;br&gt;  deps: [&#39;IUserRepository&#39;,&lt;br&gt;         NotificationService]&lt;br&gt;});&lt;br&gt;&lt;br&gt;// Типы указываем ВРУЧНУЮ&lt;br&gt;// Container не знает о них" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;verticalAlign=top;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="910" width="320" height="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="without_dec2" value="&lt;b style=&#39;color:#d6b656&#39;&gt;🔲 Без декораторов — фабрика&lt;/b&gt;&lt;br&gt;&lt;br&gt;container.register({&lt;br&gt;  provide: UserService,&lt;br&gt;  useFactory: (repo, notif) =&gt; {&lt;br&gt;    return new UserService(repo, notif);&lt;br&gt;  },&lt;br&gt;  inject: [&#39;IUserRepository&#39;,&lt;br&gt;           NotificationService]&lt;br&gt;});&lt;br&gt;&lt;br&gt;// Явная фабрика + inject[]&lt;br&gt;// Декораторы не нужны" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=top;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="910" width="320" height="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="without_dec3" value="&lt;b style=&#39;color:#6c8ebf&#39;&gt;🔲 Без декораторов — Awilix стиль&lt;/b&gt;&lt;br&gt;&lt;br&gt;container.register({&lt;br&gt;  UserService: asClass(UserService)&lt;br&gt;    .inject(&lt;br&gt;      resolver =&gt; ({&lt;br&gt;        repo: resolver(&#39;IUserRepository&#39;),&lt;br&gt;        notif: resolver(NotificationService)&lt;br&gt;      })&lt;br&gt;    ),&lt;br&gt;  IUserRepository:&lt;br&gt;    asClass(InMemoryUserRepository)&lt;br&gt;});&lt;br&gt;&lt;br&gt;// Конфигурация — это код,&lt;br&gt;// не декораторы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;verticalAlign=top;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="1120" y="910" width="320" height="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_comp_12" value="или" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=1;dashed=1;" edge="1" parent="1" source="with_dec" target="without_dec">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_comp_23" value="или" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=1;dashed=1;" edge="1" parent="1" source="without_dec" target="without_dec2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_comp_34" value="или" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;strokeWidth=1;dashed=1;" edge="1" parent="1" source="without_dec2" target="without_dec3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

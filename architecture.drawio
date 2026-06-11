@@ -1,0 +1,161 @@
+<mxfile host="65bd71144e">
+    <diagram name="Layered Architecture" id="layered">
+        <mxGraphModel dx="1292" dy="1035" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="framework" value="&lt;b&gt;FRAMEWORK (Core)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Container (IoC)  |  Router  |  HttpServer  |  Application (Bootstrap)&lt;br&gt;@Injectable  |  @Inject  |  @Controller  |  @Get  @Post  |  @Module" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="90" width="1200" height="620" as="geometry"/>
+                </mxCell>
+                <mxCell id="title1" value="&lt;b&gt;Луковичная архитектура (Onion / Hexagonal)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="20" width="600" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="infrastructure" value="&lt;b&gt;INFRASTRUCTURE&lt;/b&gt;&lt;br&gt;&lt;br&gt;UserController&lt;br&gt;NotificationController&lt;br&gt;InMemoryUserRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1030" y="190" width="1000" height="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow1" value="зависит от" style="endArrow=blockThin;endFill=1;html=1;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="600" y="640" as="sourcePoint"/>
+                        <mxPoint x="600" y="620" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend" value="&lt;b&gt;Правило:&lt;/b&gt; стрелки зависимостей направлены &lt;b&gt;внутрь&lt;/b&gt;.&lt;br&gt;Домен не знает ни о ком. Инфраструктура знает о домене." style="text;html=1;align=left;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="650" width="800" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="application" value="&lt;b&gt;APPLICATION&lt;/b&gt;&lt;br&gt;&lt;br&gt;UserService (SRP, DIP)&lt;br&gt;NotificationService (OCP, DIP)&lt;br&gt;EmailNotificationStrategy&lt;br&gt;SmsNotificationStrategy&lt;br&gt;PushNotificationStrategy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1180" y="300" width="700" height="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="domain" value="&lt;b&gt;DOMAIN&lt;/b&gt;&lt;br&gt;&lt;br&gt;IUser&lt;br&gt;IUserRepository&lt;br&gt;INotificationStrategy&lt;br&gt;NotificationPayload&lt;br&gt;ICanReadUsers&lt;br&gt;ICanWriteUsers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1300" y="430" width="400" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="CL5dH1xhnF-EGLVXZIpQ-1" value="&lt;div style=&quot;color: rgb(187, 190, 191); background-color: rgb(18, 19, 20); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space: pre;&quot;&gt;&lt;div style=&quot;color: rgb(187, 190, 191); line-height: 19px;&quot;&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(86, 156, 214);&quot;&gt;async&lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(255, 123, 114);&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;handleCreateUser&lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color: rgb(255, 166, 87);&quot;&gt;req&lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt;, &lt;/span&gt;&lt;span style=&quot;color: rgb(255, 166, 87);&quot;&gt;res&lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt;) &lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;{&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;&amp;nbsp;   &lt;/span&gt;&lt;span style=&quot;color: rgb(255, 123, 114);&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(121, 192, 255);&quot;&gt;body&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(121, 192, 255);&quot;&gt;JSON&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;parse&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;(req.body); &amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;// СЛой контроллера&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222));&quot;&gt;//В рамках слоя контроллера в отдельный класс обработки input сообщенийm,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222));&quot;&gt;FormData, &lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222));&quot;&gt;grpc(protoBuff),&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222));&quot;&gt;SOAP-&amp;gt;XML, &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp; &amp;nbsp;    &lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;&amp;nbsp; &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;color: rgb(255, 123, 114);&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(121, 192, 255);&quot;&gt;user&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; { &lt;/span&gt;&lt;span style=&quot;color: rgb(156, 220, 254);&quot;&gt;id:&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; Date.&lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;now&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;(), &lt;/span&gt;&lt;span style=&quot;color: rgb(212, 212, 212);&quot;&gt;...&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;body };&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;//new User() &amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;&amp;nbsp;                &lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; users.&lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;push&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;(user); &amp;nbsp;//Использование класса Repository &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(201, 209, 217);&quot;&gt;&amp;nbsp;&#x9;&#x9;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(197, 134, 192);&quot;&gt;await&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;sendEmail&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;(user.email, &lt;/span&gt;&lt;span style=&quot;color: rgb(165, 214, 255);&quot;&gt;&#39;Welcome!&#39;&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;); &amp;nbsp; &amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp; &lt;/span&gt;&lt;span style=&quot;color: rgb(197, 134, 192);&quot;&gt;await&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;sendSMS&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;(user.phone, &lt;/span&gt;&lt;span style=&quot;color: rgb(165, 214, 255);&quot;&gt;&#39;Welcome!&#39;&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;); &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp;//Использование паттерна стратегии&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;//Формирование ответа -&amp;gt; в класс контролер. Тут возврат тела или выкидывание эксепшена&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt; &amp;nbsp; &lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;&amp;nbsp;res.&lt;/span&gt;&lt;span style=&quot;color: rgb(210, 168, 255);&quot;&gt;writeHead&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color: rgb(181, 206, 168);&quot;&gt;200&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;); &amp;nbsp; &lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217); background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222));&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(201, 209, 217);&quot;&gt;res.&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(210, 168, 255);&quot;&gt;end&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(201, 209, 217);&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(121, 192, 255);&quot;&gt;JSON&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(201, 209, 217);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(210, 168, 255);&quot;&gt;stringify&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(18, 19, 20), rgb(220, 221, 222)); color: rgb(201, 209, 217);&quot;&gt;(user));&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(187, 190, 191);&quot;&gt;&amp;nbsp; &amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(201, 209, 217);&quot;&gt;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="245" y="168" width="690" height="390" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="DI Container Flow" id="di-flow">
+        <mxGraphModel dx="1726" dy="1139" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title2" value="&lt;b&gt;DI Container: поток зависимостей&lt;/b&gt;" style="text;html=1;align=center;fontSize=18;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="20" width="500" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="appmod" value="&lt;b&gt;AppModule&lt;/b&gt;&lt;br&gt;@Module({...})" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="80" width="300" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="appcreate" value="&lt;b&gt;Application.create(AppModule)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="180" width="400" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="endArrow=blockThin;endFill=1;" parent="1" source="appmod" target="appcreate" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="container_box" value="&lt;b&gt;Container&lt;/b&gt;&lt;br&gt;IoC-контейнер" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="300" width="250" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="router_box" value="&lt;b&gt;Router&lt;/b&gt;&lt;br&gt;Реестр маршрутов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="475" y="300" width="250" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="http_box" value="&lt;b&gt;HttpServer&lt;/b&gt;&lt;br&gt;Node.js http" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="850" y="300" width="250" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2a" style="endArrow=blockThin;endFill=1;" parent="1" source="appcreate" target="container_box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2b" style="endArrow=blockThin;endFill=1;" parent="1" source="appcreate" target="router_box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2c" style="endArrow=blockThin;endFill=1;" parent="1" source="appcreate" target="http_box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="providers" value="&lt;b&gt;Зарегистрированные провайдеры:&lt;/b&gt;&lt;br&gt;&lt;br&gt;UserService → useClass&lt;br&gt;NotificationService → useClass&lt;br&gt;&#39;IUserRepository&#39; → InMemoryUserRepository&lt;br&gt;EmailNotificationStrategy → useClass&lt;br&gt;SmsNotificationStrategy → useClass&lt;br&gt;PushNotificationStrategy → useClass" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="420" width="340" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="routes" value="&lt;b&gt;Зарегистрированные маршруты:&lt;/b&gt;&lt;br&gt;&lt;br&gt;GET    /users&lt;br&gt;GET    /users/:id&lt;br&gt;POST   /users&lt;br&gt;POST   /users/:id/notify&lt;br&gt;DELETE /users/:id&lt;br&gt;GET    /notifications/channels&lt;br&gt;GET    /notifications/history/:userId" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="420" width="340" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="resolve" value="&lt;b&gt;resolve(UserService):&lt;/b&gt;&lt;br&gt;&lt;br&gt;1. Кэш? → нет&lt;br&gt;2. Provider? → ClassProvider&lt;br&gt;3. paramtypes → [IUserRepository, NotificationService]&lt;br&gt;4. @Inject → { 0: &#39;IUserRepository&#39; }&lt;br&gt;5. resolve(&#39;IUserRepository&#39;) → InMemoryUserRepository&lt;br&gt;6. resolve(NotificationService) → NotificationService&lt;br&gt;7. new UserService(repo, notifService)&lt;br&gt;8. Кэшируем ✓" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="420" width="350" height="200" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="SOLID Mapping" id="solid">
+        <mxGraphModel dx="1726" dy="1139" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title3" value="&lt;b&gt;SOLID: какой принцип где демонстрируется&lt;/b&gt;" style="text;html=1;align=center;fontSize=18;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="20" width="700" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="srp" value="&lt;b&gt;S — Single Responsibility&lt;/b&gt;&lt;br&gt;&lt;br&gt;Container — только DI&lt;br&gt;Router — только маршруты&lt;br&gt;HttpServer — только HTTP&lt;br&gt;UserService — только бизнес-логика&lt;br&gt;UserController — только HTTP↔Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="90" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="ocp" value="&lt;b&gt;O — Open/Closed&lt;/b&gt;&lt;br&gt;&lt;br&gt;INotificationStrategy → интерфейс&lt;br&gt;EmailNotificationStrategy → реализация&lt;br&gt;SmsNotificationStrategy → реализация&lt;br&gt;PushNotificationStrategy → реализация&lt;br&gt;NotificationService → не меняется!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="90" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="lsp" value="&lt;b&gt;L — Liskov Substitution&lt;/b&gt;&lt;br&gt;&lt;br&gt;IUserRepository ← InMemoryUserRepository&lt;br&gt;IUserRepository ← PostgresUserRepository&lt;br&gt;Любая реализация полностью заменяема&lt;br&gt;Контракт findAll() → Promise&lt;IUser[]&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="90" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="isp" value="&lt;b&gt;I — Interface Segregation&lt;/b&gt;&lt;br&gt;&lt;br&gt;ICanReadUsers { findById, findAll }&lt;br&gt;ICanWriteUsers { save, delete }&lt;br&gt;IUserRepository extends оба&lt;br&gt;Аналитика зависит только от ICanReadUsers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="310" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="dip" value="&lt;b&gt;D — Dependency Inversion&lt;/b&gt;&lt;br&gt;&lt;br&gt;UserService → @Inject(&#39;IUserRepository&#39;)&lt;br&gt;Не импортирует InMemoryUserRepository!&lt;br&gt;Domain определяет интерфейс&lt;br&gt;Infrastructure реализует&lt;br&gt;Связка в AppModule: { provide, useClass }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="310" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="di" value="&lt;b&gt;DI — Dependency Injection&lt;/b&gt;&lt;br&gt;&lt;br&gt;Constructor Injection (readonly)&lt;br&gt;Container.resolve() — автоматический&lt;br&gt;@Inject(token) — для интерфейсов&lt;br&gt;@Optional() — необязательные&lt;br&gt;ValueProvider — для тестов (mocks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="310" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="testing" value="&lt;b&gt;DI = простое тестирование&lt;/b&gt;&lt;br&gt;&lt;br&gt;container.register({ provide: &#39;IUserRepository&#39;, useValue: mockRepo })&lt;br&gt;UserService не знает, что репозиторий — мок&lt;br&gt;54 теста проходят благодаря DI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="530" width="800" height="80" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="Request Lifecycle" id="request">
+        <mxGraphModel dx="4126" dy="2339" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="600" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title4" value="&lt;b&gt;Жизненный цикл HTTP-запроса&lt;/b&gt;" style="text;html=1;align=center;fontSize=18;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="20" width="500" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="step1" value="&lt;b&gt;1. HTTP Request&lt;/b&gt;&lt;br&gt;&lt;br&gt;POST /users&lt;br&gt;{ name: &quot;Alice&quot;, ... }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="120" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="step2" value="&lt;b&gt;2. HttpServer&lt;/b&gt;&lt;br&gt;&lt;br&gt;http.createServer()&lt;br&gt;→ router.dispatch(req, res)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="120" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="step3" value="&lt;b&gt;3. Router&lt;/b&gt;&lt;br&gt;&lt;br&gt;matchPath(&#39;POST&#39;, &#39;/users&#39;)&lt;br&gt;→ handler found" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="120" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="step4" value="&lt;b&gt;4. UserController&lt;/b&gt;&lt;br&gt;&lt;br&gt;@Post(&#39;/&#39;) create(@Body() body)&lt;br&gt;→ userService.createUser(body)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="740" y="120" width="220" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="step5" value="&lt;b&gt;5. UserService&lt;/b&gt;&lt;br&gt;&lt;br&gt;createUser(dto):&lt;br&gt;  repo.save(user)&lt;br&gt;  notificationService.notify()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="300" width="220" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step6" value="&lt;b&gt;6. Repository&lt;/b&gt;&lt;br&gt;&lt;br&gt;InMemoryUserRepository&lt;br&gt;users.set(id, user)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="300" width="220" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="step7" value="&lt;b&gt;7. Notification&lt;/b&gt;&lt;br&gt;&lt;br&gt;NotificationService&lt;br&gt;→ EmailStrategy.send()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="300" width="220" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="step8" value="&lt;b&gt;8. HTTP Response&lt;/b&gt;&lt;br&gt;&lt;br&gt;200 OK&lt;br&gt;{ id: &quot;abc&quot;, name: &quot;Alice&quot; }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="300" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="a12" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step1" target="step2" edge="1"/>
+                <mxCell id="a23" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step2" target="step3" edge="1"/>
+                <mxCell id="a34" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step3" target="step4" edge="1"/>
+                <mxCell id="a45" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step4" target="step5" edge="1"/>
+                <mxCell id="a56" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step5" target="step6" edge="1"/>
+                <mxCell id="a57" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step5" target="step7" edge="1"/>
+                <mxCell id="a68" style="endArrow=blockThin;endFill=1;html=1;" parent="1" source="step6" target="step8" edge="1"/>
+                <mxCell id="legend4" value="&lt;b&gt;Слои:&lt;/b&gt; 🔴 HTTP | 🔵 Framework | 🟡 Controller | 🟢 Service | 🟣 Infrastructure" style="text;html=1;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="480" width="800" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
